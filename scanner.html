@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Сканер QR-кодов | Библиотека Локосовской СОШ</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <h1>📚 Библиотека Локосовской СОШ</h1>
+                <p>Автоматизированная система учета книг</p>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="catalog.html">Каталог книг</a></li>
+                    <li><a href="scanner.html" class="active">Сканер QR</a></li>
+                    <li><a href="librarian.html">Библиотекарю</a></li>
+                    <li><a href="instructions.html">Инструкция</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="scanner">
+            <div class="container">
+                <h2>Сканирование QR-кодов</h2>
+                
+                <div class="scanner-container">
+                    <div class="scanner-video">
+                        <video id="video" autoplay playsinline></video>
+                        <canvas id="canvas" style="display: none;"></canvas>
+                    </div>
+                    
+                    <div class="scanner-result" id="result">
+                        <p>Наведите камеру на QR-код книги или читательского билета</p>
+                    </div>
+
+                    <div class="scanner-buttons">
+                        <button id="startScanner" class="btn-primary">Запустить сканер</button>
+                        <button id="stopScanner" class="btn-secondary" disabled>Остановить</button>
+                    </div>
+
+                    <div class="scanner-help">
+                        <h3>Как использовать:</h3>
+                        <ol>
+                            <li>Нажмите "Запустить сканер" и разрешите доступ к камере</li>
+                            <li>Поднесите QR-код книги к камере</li>
+                            <li>Система покажет, что распознано</li>
+                            <li>Затем отсканируйте QR-код читателя</li>
+                            <li>Перейдите на страницу "Библиотекарю" для оформления выдачи</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>© 2026 Исследовательский проект ученицы 7 класса</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
+    <script src="js/scanner.js"></script>
+</body>
+</html>

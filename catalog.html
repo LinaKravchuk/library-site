@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Каталог книг | Библиотека Локосовской СОШ</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <h1>📚 Библиотека Локосовской СОШ</h1>
+                <p>Автоматизированная система учета книг</p>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="catalog.html" class="active">Каталог книг</a></li>
+                    <li><a href="scanner.html">Сканер QR</a></li>
+                    <li><a href="librarian.html">Библиотекарю</a></li>
+                    <li><a href="instructions.html">Инструкция</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="catalog">
+            <div class="container">
+                <h2>Каталог книг школьной библиотеки</h2>
+                
+                <div class="search-bar">
+                    <input type="text" id="searchInput" placeholder="Поиск по названию или автору...">
+                    <button id="searchBtn">Найти</button>
+                </div>
+
+                <table id="booksTable" class="books-table">
+                    <thead>
+                        <tr>
+                            <th>№</th>
+                            <th>Название</th>
+                            <th>Автор</th>
+                            <th>Год</th>
+                            <th>Наличие</th>
+                            <th>QR-код</th>
+                        </tr>
+                    </thead>
+                    <tbody id="booksBody">
+                        <!-- Данные загружаются из JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>© 2026 Исследовательский проект ученицы 7 класса</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

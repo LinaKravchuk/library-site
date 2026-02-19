@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Страница библиотекаря | Библиотека Локосовской СОШ</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <h1>📚 Библиотека Локосовской СОШ</h1>
+                <p>Автоматизированная система учета книг</p>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="catalog.html">Каталог книг</a></li>
+                    <li><a href="scanner.html">Сканер QR</a></li>
+                    <li><a href="librarian.html" class="active">Библиотекарю</a></li>
+                    <li><a href="instructions.html">Инструкция</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="librarian">
+            <div class="container">
+                <h2>Панель библиотекаря</h2>
+                
+                <div class="librarian-tabs">
+                    <button class="tab-btn active" data-tab="issue">Выдача книг</button>
+                    <button class="tab-btn" data-tab="return">Возврат</button>
+                    <button class="tab-btn" data-tab="debtors">Должники</button>
+                    <button class="tab-btn" data-tab="stats">Статистика</button>
+                </div>
+
+                <!-- Вкладка Выдача -->
+                <div id="issue-tab" class="tab-content active">
+                    <h3>Оформление выдачи книги</h3>
+                    
+                    <div class="form-group">
+                        <label>QR-код книги:</label>
+                        <div class="input-with-scan">
+                            <input type="text" id="bookCode" placeholder="book:001 или отсканируйте">
+                            <button class="btn-small" onclick="window.location.href='scanner.html'">📷 Сканировать</button>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>QR-код читателя:</label>
+                        <div class="input-with-scan">
+                            <input type="text" id="userCode" placeholder="user:101 или отсканируйте">
+                            <button class="btn-small" onclick="window.location.href='scanner.html'">📷 Сканировать</button>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Срок возврата (дней):</label>
+                        <select id="loanPeriod">
+                            <option value="7">7 дней</option>
+                            <option value="14" selected>14 дней</option>
+                            <option value="21">21 день</option>
+                            <option value="30">30 дней</option>
+                        </select>
+                    </div>
+
+                    <button id="issueBook" class="btn-primary">Выдать книгу</button>
+                    <div id="issueResult" class="form-result"></div>
+                </div>
+
+                <!-- Вкладка Возврат -->
+                <div id="return-tab" class="tab-content">
+                    <h3>Прием книги</h3>
+                    
+                    <div class="form-group">
+                        <label>QR-код книги:</label>
+                        <div class="input-with-scan">
+                            <input type="text" id="returnBookCode" placeholder="book:001 или отсканируйте">
+                            <button class="btn-small" onclick="window.location.href='scanner.html'">📷 Сканировать</button>
+                        </div>
+                    </div>
+
+                    <button id="returnBook" class="btn-primary">Принять книгу</button>
+                    <div id="returnResult" class="form-result"></div>
+                </div>
+
+                <!-- Вкладка Должники -->
+                <div id="debtors-tab" class="tab-content">
+                    <h3>Список должников</h3>
+                    <table class="debtors-table">
+                        <thead>
+                            <tr>
+                                <th>Ученик</th>
+                                <th>Книга</th>
+                                <th>Дата выдачи</th>
+                                <th>Должен вернуть</th>
+                                <th>Просрочено (дней)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="debtorsBody">
+                            <tr>
+                                <td>Иванов Петр (7А)</td>
+                                <td>Война и мир</td>
+                                <td>01.02.2026</td>
+                                <td>15.02.2026</td>
+                                <td class="overdue">4</td>
+                            </tr>
+                            <tr>
+                                <td>Сидорова Анна (8Б)</td>
+                                <td>Преступление и наказание</td>
+                                <td>05.02.2026</td>
+                                <td>19.02.2026</td>
+                                <td class="overdue">0</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Вкладка Статистика -->
+                <div id="stats-tab" class="tab-content">
+                    <h3>Статистика работы библиотеки</h3>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <span class="stat-number">245</span>
+                            <span class="stat-label">Всего книг</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-number">42</span>
+                            <span class="stat-label">Книг на руках</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-number">5</span>
+                            <span class="stat-label">Должников</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-number">28</span>
+                            <span class="stat-label">Выдач за месяц</span>
+                        </div>
+                    </div>
+
+                    <h4>Популярные книги</h4>
+                    <table class="stats-table">
+                        <thead>
+                            <tr>
+                                <th>Книга</th>
+                                <th>Количество выдач</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Гарри Поттер</td><td>12</td></tr>
+                            <tr><td>Война и мир</td><td>8</td></tr>
+                            <tr><td>Мастер и Маргарита</td><td>6</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>© 2026 Исследовательский проект ученицы 7 класса</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
